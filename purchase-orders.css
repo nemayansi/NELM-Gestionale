@@ -1,0 +1,120 @@
+/* Purchase Orders Section */
+.purchase-orders-section {
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(85, 85, 125, 0.1);
+    padding: 20px;
+}
+
+/* Supplier Select */
+#supplierSelect {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(85, 85, 125, 0.2);
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#supplierSelect:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* I colori vengono applicati SOLO agli span con classe status-tag dentro la tabella */
+#purchaseOrdersTable .status-tag.status-pending { background-color: #fff4e5; color: #b06000; border-color: #ffe2bc; }
+#purchaseOrdersTable .status-tag.status-processing { background-color: #e3f2fd; color: #1976d2; border-color: #bbdefb; }
+#purchaseOrdersTable .status-tag.status-shipped { background-color: #f3e5f5; color: #7b1fa2; border-color: #e1bee7; }
+#purchaseOrdersTable .status-tag.status-delivered { background-color: #e8f5e9; color: #2e7d32; border-color: #c8e6c9; }
+#purchaseOrdersTable .status-tag.status-completed { background-color: #e0f2f1; color: #00796b; border-color: #b2dfdb; }
+#purchaseOrdersTable .status-tag.status-cancelled { background-color: #ffebee; color: #c62828; border-color: #ffcdd2; }
+
+/* Read-only Inputs */
+input[readonly] {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+/* Table Specific Styles */
+#purchaseOrdersTable th,
+#purchaseOrdersTable td {
+    padding: 12px 15px;
+}
+
+#purchaseOrdersTable th:last-child,
+#purchaseOrdersTable td:last-child {
+    text-align: center;
+}
+
+/* Amount Column */
+#purchaseOrdersTable td:nth-child(5) {
+    text-align: right;
+    font-family: monospace;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.action-buttons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s ease;
+}
+
+.action-buttons button:hover {
+    transform: scale(1.1);
+}
+
+.action-buttons i {
+    font-size: 16px;
+    color: rgb(15, 15, 52);
+}
+
+.btn-edit i,
+.btn-delete i {
+    color: rgb(15, 15, 52);
+}
+
+/* Table action column width */
+#purchaseOrdersTable th:last-child,
+#purchaseOrdersTable td:last-child {
+    width: 100px;
+    text-align: center;
+} 
+
+#purchaseOrderModal #orderStatus {
+    all: revert; /* Torna allo stile originale del browser */
+    width: 100%;
+    height: 40px;
+    margin-top: 5px;
+    padding: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+#purchaseOrderModal #orderStatus option {
+    background-color: white !important;
+    color: black !important;
+    padding: 4px;
+    font-weight: normal !important;
+}
+#purchaseOrdersTable td .status-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 50px; /* Effetto pillola */
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    min-width: 100px;
+}

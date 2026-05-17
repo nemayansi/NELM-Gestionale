@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nelm - Home</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="supplier-list.css">
+    <link rel="stylesheet" href="purchase-orders.css">
+    <link rel="stylesheet" href="customer-list.css">
+    <link rel="stylesheet" href="delivery-notes.css">
+    <link rel="stylesheet" href="products-list.css">
+    <link rel="stylesheet" href="stock-management.css">
+    <link rel="stylesheet" href="invoices.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-container">
+                <img src="images/nelm-logo.png" alt="NELM Logo">
+            </div>
+            <button id="sidebarToggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <span>nemayansi</span>
+                <div class="user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="showLogoutConfirmation()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <div class="menu-section">
+                <div class="menu-header" onclick="toggleMenu('management')">
+                    <span>Management iTimes</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="menu-items" id="management-menu">
+                    <a href="#" class="menu-item" onclick="showSection('supplier-section')">Supplier List</a>
+                    <a href="#" class="menu-item" onclick="showSection('purchase-orders-section')">Purchase Orders</a>
+                    <a href="#" class="menu-item" onclick="showSection('customer-section')">Customer List</a>
+                    <a href="#" class="menu-item" onclick="showSection('delivery-notes-section')">Delivery Notes</a>
+                    <a href="#" class="menu-item" onclick="showSection('products-section')">Products List</a>
+                    <a href="#" class="menu-item" onclick="showSection('invoices-section')">Invoices</a>
+                    <a href="#" class="menu-item" onclick="showSection('stock-section')">Stock</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <!-- Supplier List Section -->
+        <div id="supplier-section" class="section-content">
+            <div class="content-header">
+                <h2>Suppliers</h2>
+                <button id="addSupplierBtn" class="add-btn" onclick="showSupplierModal()">
+                    <i class="fas fa-plus"></i> New Supplier
+                </button>
+            </div>
+            <div class="supplier-section">
+                <table id="supplierTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Company</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="supplierTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+        <!-- Purchase Orders Section -->
+        <div class="purchase-orders-section section-content" id="purchase-orders-section">
+            <div class="content-header">
+                <h2>Purchase Orders</h2>
+                <button class="add-btn" onclick="showAddOrderModal()">
+                    <i class="fas fa-plus"></i> New Order
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table id="purchaseOrdersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Supplier</th>
+                            <th>Order Date</th>
+                            <th>Delivery Date</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchaseOrdersTableBody">
+                        <!-- Table content will be dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Customer List Section -->
+        <div class="customer-section section-content" id="customer-section">
+            <div class="content-header">
+                <h2>Customer List</h2>
+                <button class="add-btn" onclick="showAddCustomerModal()">
+                    <i class="fas fa-plus"></i> Add Customer
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table id="customerTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerTableBody">
+                        <!-- Table content will be dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Delivery Notes Section -->
+        <div class="delivery-notes-section section-content" id="delivery-notes-section">
+            <div class="content-header">
+                <h2>Delivery Notes</h2>
+                <button class="add-btn" onclick="showAddDeliveryNoteModal()">
+                    <i class="fas fa-plus"></i> New Delivery Note
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table id="deliveryNotesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Client</th>
+                            <th>Delivery Date</th>
+                            <th>Order Reference</th>
+                            <th>Items Delivered</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deliveryNotesTableBody">
+                        <!-- Table content will be dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- Products List Section -->
+        <div class="products-section section-content" id="products-section">
+            <div class="content-header">
+                <h2>Products List</h2>
+                <button class="add-btn" onclick="showAddProductModal()">
+                    <i class="fas fa-plus"></i> Add Product
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Table content will be dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Stock Section -->
+        <div class="stock-section section-content" id="stock-section">
+            <div class="content-header">
+                <h2>Stock Management</h2>
+                <button class="add-btn" onclick="showAddStockModal()">
+                    <i class="fas fa-plus"></i> Add Stock Item
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table id="stockTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Quantity in Stock</th>
+                            <th>Reorder Level</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockTableBody">
+                        <!-- Table content will be dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Invoices Section -->
+        <div class="invoices-section section-content" id="invoices-section">
+            <div class="content-header">
+                <h2>Invoices</h2>
+                <button class="add-btn" onclick="showAddInvoiceModal()">
+                    <i class="fas fa-plus"></i> New Invoice
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table id="invoicesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Client Name</th>
+                            <th>Date</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoicesTableBody">
+                        <!-- Table content will be dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div id="supplierModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add New Supplier</h2>
+            <form id="supplierForm" onsubmit="return handleSupplierSubmit(event)">
+                <input type="hidden" id="supplierId">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" id="supplierFirstName" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="supplierLastName" required>
+                </div>
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="supplierCompany" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="supplierEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <div style="display: flex; gap: 5px;">
+                        <select id="supplierCountryCode"
+                            style="width: 110px; padding: 10px; border: 1px solid rgba(85, 85, 125, 0.2); border-radius: 5px; cursor: pointer; font-family: inherit;"></select>
+                        <input type="tel" id="supplierPhone" placeholder="1234567890" maxlength="10"
+                            oninput="validatePhoneInput(this)" required style="flex: 1;">
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Save</button>
+                    <button type="button" class="btn-cancel" onclick="hideSupplierModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h2>Confirm Delete</h2>
+            <p>Are you sure you want to delete this supplier?</p>
+            <div class="modal-buttons">
+                <button class="btn-delete-confirm" onclick="confirmDelete()">Delete</button>
+                <button class="btn-cancel" onclick="hideDeleteModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Purchase Order Modal -->
+    <div id="purchaseOrderModal" class="modal">
+        <div class="modal-content">
+            <h2 id="orderModalTitle">New Purchase Order</h2>
+            <form id="purchaseOrderForm" onsubmit="return handleOrderSubmit(event)">
+                <input type="hidden" id="orderId">
+                <div class="form-group">
+                    <label for="supplierSelect">Supplier</label>
+                    <select id="supplierSelect" required>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="orderDate">Order Date</label>
+                    <input type="date" id="orderDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="deliveryDate">Expected Delivery Date</label>
+                    <input type="date" id="deliveryDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="totalAmount">Total Amount</label>
+                    <div class="amount-group">
+                        <input type="number" id="totalAmount" step="0.01" min="0" required>
+                        <select id="currency" required>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="AUD">AUD - Australian Dollar</option>
+                            <option value="CAD">CAD - Canadian Dollar</option>
+                            <option value="CHF">CHF - Swiss Franc</option>
+                            <option value="CNY">CNY - Chinese Yuan</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                            <option value="BRL">BRL - Brazilian Real</option>
+                            <option value="RUB">RUB - Russian Ruble</option>
+                            <option value="KRW">KRW - South Korean Won</option>
+                            <option value="SGD">SGD - Singapore Dollar</option>
+                            <option value="NZD">NZD - New Zealand Dollar</option>
+                            <option value="MXN">MXN - Mexican Peso</option>
+                            <option value="HKD">HKD - Hong Kong Dollar</option>
+                            <option value="TRY">TRY - Turkish Lira</option>
+                            <option value="ZAR">ZAR - South African Rand</option>
+                            <option value="SEK">SEK - Swedish Krona</option>
+                            <option value="NOK">NOK - Norwegian Krone</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="orderStatus">Status</label>
+                    <select id="orderStatus" required>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Save</button>
+                    <button type="button" class="btn-cancel" onclick="hideOrderModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Order Confirmation Modal -->
+    <div id="deleteOrderModal" class="modal">
+        <div class="modal-content">
+            <h2>Confirm Delete</h2>
+            <p>Are you sure you want to delete this purchase order?</p>
+            <div class="modal-buttons">
+                <button class="btn-delete" onclick="confirmOrderDelete()">Delete</button>
+                <button class="btn-cancel" onclick="hideDeleteOrderModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Confirm Logout</h2>
+            <p>Are you sure you want to log out?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-yes" onclick="logout()">Yes</button>
+                <button class="modal-btn btn-no" onclick="hideLogoutConfirmation()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Customer Modal -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <h2 id="customerModalTitle">Add Customer</h2>
+            <form id="customerForm" onsubmit="return handleCustomerSubmit(event)">
+                <input type="hidden" id="customerId">
+                <div class="form-group">
+                    <label for="customerFirstName">First Name (Nome)</label>
+                    <input type="text" id="customerFirstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerLastName">Last Name (Cognome)</label>
+                    <input type="text" id="customerLastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Phone</label>
+                    <div style="display: flex; gap: 5px;">
+                        <select id="customerCountryCode" 
+                            style="width: 110px; padding: 10px; border: 1px solid rgba(85, 85, 125, 0.2); border-radius: 5px; cursor: pointer; font-family: inherit;">
+                        </select>
+                        <input type="tel" id="customerPhone" placeholder="1234567890" maxlength="10" 
+                            oninput="validateCustomerPhone(this)" style="flex: 1;">
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Save</button>
+                    <button type="button" class="btn-cancel" onclick="hideCustomerModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Customer Confirmation Modal -->
+    <div id="deleteCustomerModal" class="modal">
+        <div class="modal-content">
+            <h2>Confirm Delete</h2>
+            <p>Are you sure you want to delete this customer?</p>
+            <div class="modal-buttons">
+                <button class="btn-delete" onclick="confirmCustomerDelete()">Delete</button>
+                <button class="btn-cancel" onclick="hideDeleteCustomerModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Delivery Note Modal -->
+    <div id="deliveryNoteModal" class="modal">
+        <div class="modal-content">
+            <h2 id="deliveryNoteModalTitle">Add Delivery Note</h2>
+            <form id="deliveryNoteForm" onsubmit="return handleDeliveryNoteSubmit(event)">
+                <div class="form-group">
+                    <label for="clientSelect">Client</label>
+                    <select id="clientSelect" required>
+                        <option value="">Select a client</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="deliveryDate">Delivery Date</label>
+                    <input type="date" id="deliveryDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="orderReference">Order Reference</label>
+                    <input type="text" id="orderReference" readonly>
+                </div>
+                <!-- Add Invoice Information Section -->
+                <div id="invoiceInfo" class="invoice-info-section"></div>
+             <div class="form-group">
+                <label>Items Delivered</label>
+                <div class="items-select-container">
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <select id="itemsDelivered" style="flex: 2;">
+                            <option value="" disabled selected>Select an item...</option>
+                        </select>
+                        
+                        <input type="number" id="itemQuantity" value="1" min="1" style="width: 80px; padding: 5px;">
+                        
+                        <button type="button" class="btn-add" onclick="handleItemSelection()" style="padding: 5px 15px; cursor: pointer;">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+
+                    <div style="border: 1px solid #ddd; padding: 10px; border-radius: 4px; background: #fafafa;">
+                        <h4 style="margin: 0 0 10px 0;">Selected Items:</h4>
+                        <ul id="selectedItemsList" style="list-style: none; padding: 0; margin: 0;">
+                            </ul>
+                    </div>
+                </div>
+            </div>
+                <div class="form-group">
+                    <label for="deliveryStatus">Status</label>
+                    <select id="deliveryStatus" required>
+                        <option value="Pending">Pending</option>
+                        <option value="In Transit">In Transit</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Save</button>
+                    <button type="button" class="btn-cancel" onclick="hideDeliveryNoteModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Delivery Note Confirmation Modal -->
+    <div id="deleteDeliveryNoteModal" class="modal">
+        <div class="modal-content">
+            <h2>Confirm Delete</h2>
+            <p>Are you sure you want to delete this delivery note?</p>
+            <div class="modal-buttons">
+                <button class="btn-delete" onclick="confirmDeliveryNoteDelete()">Delete</button>
+                <button class="btn-cancel" onclick="hideDeleteDeliveryNoteModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <h2 id="productModalTitle">Add Product</h2>
+            <form id="productForm" onsubmit="return handleProductSubmit(event)">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label for="productStockSelect">Product from Stock</label>
+                    <select id="productStockSelect" required>
+                        <option value="">Select a product</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Category</label>
+                    <input type="text" id="productCategory" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="productQuantity">Quantity</label>
+                    <input type="number" id="productQuantity" oninput="checkStockLimit(this)" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price</label>
+                    <div class="price-group">
+                        <input type="number" id="productPrice" min="0" step="0.01" required>
+                        <select id="productCurrency" required>
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="JPY">JPY - Japanese Yen</option>
+                            <option value="AUD">AUD - Australian Dollar</option>
+                            <option value="CAD">CAD - Canadian Dollar</option>
+                            <option value="CHF">CHF - Swiss Franc</option>
+                            <option value="CNY">CNY - Chinese Yuan</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                            <option value="BRL">BRL - Brazilian Real</option>
+                            <option value="RUB">RUB - Russian Ruble</option>
+                            <option value="KRW">KRW - South Korean Won</option>
+                            <option value="SGD">SGD - Singapore Dollar</option>
+                            <option value="NZD">NZD - New Zealand Dollar</option>
+                            <option value="MXN">MXN - Mexican Peso</option>
+                            <option value="HKD">HKD - Hong Kong Dollar</option>
+                            <option value="TRY">TRY - Turkish Lira</option>
+                            <option value="ZAR">ZAR - South African Rand</option>
+                            <option value="SEK">SEK - Swedish Krona</option>
+                            <option value="NOK">NOK - Norwegian Krone</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productStatus">Stock Status</label>
+                    <input type="text" id="productStatus" readonly>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Save</button>
+                    <button type="button" class="btn-cancel" onclick="hideProductModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Product Confirmation Modal -->
+    <div id="deleteProductModal" class="modal">
+        <div class="modal-content">
+            <h2>Confirm Delete</h2>
+            <p>Are you sure you want to delete this product?</p>
+            <div class="modal-buttons">
+                <button class="btn-delete" onclick="confirmProductDelete()">Delete</button>
+                <button class="btn-cancel" onclick="hideDeleteProductModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Stock Modal -->
+    <div id="stockModal" class="modal">
+        <div class="modal-content">
+            <h2 id="stockModalTitle">Add Stock Item</h2>
+            <form id="stockForm" onsubmit="return handleStockSubmit(event)">
+                <input type="hidden" id="stockId">
+                <div class="form-group">
+                    <label for="stockProductName">Product Name</label>
+                    <input type="text" id="stockProductName" required>
+                </div>
+                <div class="form-group">
+                    <label for="stockCategory">Category</label>
+                    <select id="stockCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Food">Food</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Books">Books</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Beauty">Beauty</option>
+                        <option value="Toys">Toys</option>
+                        <option value="Tools">Tools</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantityInStock">Quantity in Stock</label>
+                    <input type="number" id="quantityInStock" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="reorderLevel">Reorder Level</label>
+                    <input type="number" id="reorderLevel" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="stockStatus">Status</label>
+                    <select id="stockStatus" required>
+                        <option value="In Stock">In Stock</option>
+                        <option value="Low Stock">Low Stock</option>
+                        <option value="Out of Stock">Out of Stock</option>
+                        <option value="Reordered">Reordered</option>
+                        <option value="Discontinued">Discontinued</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Save</button>
+                    <button type="button" class="btn-cancel" onclick="hideStockModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Stock Confirmation Modal -->
+    <div id="deleteStockModal" class="modal">
+        <div class="modal-content">
+            <h2>Confirm Delete</h2>
+            <p>Are you sure you want to delete this stock item?</p>
+            <div class="modal-buttons">
+                <button class="btn-delete" onclick="confirmStockDelete()">Delete</button>
+                <button class="btn-cancel" onclick="hideDeleteStockModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Invoice Modal -->
+    <div id="invoiceModal" class="modal">
+        <div class="modal-content">
+            <h2 id="invoiceModalTitle">New Invoice</h2>
+            <form id="invoiceForm" onsubmit="return handleInvoiceSubmit(event)">
+                <input type="hidden" id="invoiceId">
+                <div class="form-group">
+                    <label for="clientSelectInvoice">Client</label>
+                    <select id="clientSelectInvoice" required>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="invoiceDate">Date</label>
+                    <input type="date" id="invoiceDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="totalAmount">Total Amount</label>
+                    <input type="text" id="totalAmount" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="invoiceStatus">Status</label>
+                    <select id="invoiceStatus" required>
+                        <option value="Pending Payment">Pending Payment</option>
+                        <option value="Partially Paid">Partially Paid</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Overdue">Overdue</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Save</button>
+                    <button type="button" class="btn-cancel" onclick="hideInvoiceModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Invoice Confirmation Modal -->
+    <div id="deleteInvoiceModal" class="modal">
+        <div class="modal-content">
+            <h2>Confirm Delete</h2>
+            <p>Are you sure you want to delete this invoice?</p>
+            <div class="modal-buttons">
+                <button class="btn-delete" onclick="confirmInvoiceDelete()">Delete</button>
+                <button class="btn-cancel" onclick="hideDeleteInvoiceModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared-functions.js"></script>
+    <script src="home.js"></script>
+    <script src="stock-management.js"></script>
+    <script src="supplier-list.js"></script>
+    <script src="purchase-orders.js"></script>
+    <script src="customer-list.js"></script>
+    <script src="delivery-notes.js"></script>
+    <script src="products-list.js"></script>
+    <script src="invoices.js"></script>
+
+</body>
+
+</html>

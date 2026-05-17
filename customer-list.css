@@ -1,0 +1,86 @@
+/* Customer Section */
+.customer-section {
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(85, 85, 125, 0.1);
+    padding: 20px;
+}
+
+/* Table Specific Styles */
+#customerTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#customerTable th,
+#customerTable td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(85, 85, 125, 0.1);
+}
+
+#customerTable th {
+    background-color: rgba(85, 85, 125, 0.05);
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+#customerTable tr:hover {
+    background-color: rgba(85, 85, 125, 0.02);
+}
+
+/* Form Styles */
+#customerForm .form-group {
+    margin-bottom: 20px;
+}
+
+#customerForm label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+#customerForm input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(85, 85, 125, 0.2);
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#customerForm input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Action Buttons */
+.customer-section .action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.customer-section .btn-edit,
+.customer-section .btn-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s ease;
+}
+
+.customer-section .btn-edit {
+    color: var(--primary-color);
+}
+
+.customer-section .btn-delete {
+    color: var(--error-color);
+}
+
+.customer-section .btn-edit:hover,
+.customer-section .btn-delete:hover {
+    color: var(--text-color);
+} 

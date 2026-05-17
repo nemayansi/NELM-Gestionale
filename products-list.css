@@ -1,0 +1,249 @@
+/* Products Section */
+.products-section {
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(85, 85, 125, 0.1);
+    padding: 20px;
+}
+
+/* Table Specific Styles */
+#productsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#productsTable th,
+#productsTable td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(85, 85, 125, 0.1);
+}
+
+#productsTable th {
+    background-color: rgba(85, 85, 125, 0.05);
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+#productsTable tr:hover {
+    background-color: rgba(85, 85, 125, 0.02);
+}
+
+/* Category Select */
+#productCategory {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(85, 85, 125, 0.2);
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#productCategory:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Status Colors */
+.status-in-stock {
+    color: #2ecc71;
+}
+
+.status-low-stock {
+    color: #f39c12;
+}
+
+.status-out-of-stock {
+    color: #e74c3c;
+}
+
+.status-discontinued {
+    color: #95a5a6;
+}
+
+/* Price and Quantity Columns */
+#productsTable td:nth-child(4),
+#productsTable td:nth-child(5) {
+    text-align: right;
+    font-family: monospace;
+}
+
+/* Form Styles */
+#productForm .form-group {
+    margin-bottom: 20px;
+}
+
+#productForm label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+#productForm input,
+#productForm select {
+    padding: 10px;
+    border: 1px solid rgba(85, 85, 125, 0.2);
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+/* Override width for non-price-group inputs and selects */
+#productForm .form-group:not(.price-group) input,
+#productForm .form-group:not(.price-group) select {
+    width: 100%;
+}
+
+#productForm input:focus,
+#productForm select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+#productForm input[readonly] {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+/* Price Group Styles */
+.price-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.price-group input {
+    width: 150px;
+}
+
+.price-group select {
+    width: 120px;
+}
+
+/* Action Buttons */
+.products-section .action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.products-section .btn-edit,
+.products-section .btn-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s ease;
+}
+
+.products-section .btn-edit {
+    color: var(--primary-color);
+}
+
+.products-section .btn-delete {
+    color: var(--error-color);
+}
+
+.products-section .btn-edit:hover,
+.products-section .btn-delete:hover {
+    color: var(--text-color);
+}
+
+/* Status badges */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    text-transform: capitalize;
+    display: inline-block;
+}
+
+.status-badge.in-stock {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-badge.low-stock {
+    background-color: #fff3e0;
+    color: #ef6c00;
+}
+
+.status-badge.out-of-stock {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.status-badge.discontinued {
+    background-color: #eeeeee;
+    color: #616161;
+}
+
+/* Error and success messages */
+.error-message,
+.success-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s ease-out;
+    z-index: 1000;
+    white-space: pre-line;
+}
+
+.error-message {
+    background-color: #dc3545;
+    color: white;
+}
+
+.success-message {
+    background-color: #28a745;
+    color: white;
+}
+
+.error-message i,
+.success-message i {
+    font-size: 20px;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Form validation */
+.form-group input.is-invalid,
+.form-group select.is-invalid {
+    border-color: #dc3545;
+    background-color: #fff8f8;
+}
+
+.validation-feedback {
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 4px;
+    display: none;
+}
+
+.is-invalid ~ .validation-feedback {
+    display: block;
+}
+
+/* Submit button state */
+button[type="submit"]:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+} 

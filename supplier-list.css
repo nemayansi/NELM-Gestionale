@@ -1,0 +1,257 @@
+/* Section Management */
+.section-content {
+    display: none;
+}
+
+/* Supplier Section */
+.supplier-section {
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(85, 85, 125, 0.1);
+    padding: 20px;
+}
+
+.supplier-section h2 {
+    color: var(--text-color);
+    margin: 0;
+}
+
+/* Content Header */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.content-header h1 {
+    color: var(--text-color);
+    margin: 0;
+}
+
+.add-btn {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.add-btn:hover {
+    background-color: var(--text-color);
+}
+
+/* Table Styles */
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(85, 85, 125, 0.1);
+}
+
+th {
+    background-color: rgba(85, 85, 125, 0.05);
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: rgba(85, 85, 125, 0.02);
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.action-buttons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s ease;
+}
+
+.action-buttons button:hover {
+    transform: scale(1.1);
+}
+
+.action-buttons i {
+    font-size: 16px;
+    color: rgb(15, 15, 52);
+}
+
+.btn-edit i,
+.btn-delete i {
+    color: rgb(15, 15, 52);
+}
+
+/* Table action column width */
+table th:last-child,
+table td:last-child {
+    width: 100px;
+    text-align: center;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(85, 85, 125, 0.2);
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Modal Buttons */
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.btn-save, .btn-cancel {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-save {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-cancel {
+    background-color: #e0e0e0;
+    color: var(--text-color);
+}
+
+.btn-save:hover {
+    background-color: var(--text-color);
+}
+
+.btn-cancel:hover {
+    background-color: #cccccc;
+}
+
+/* Active Menu Item */
+.menu-item.active {
+    background-color: rgba(85, 85, 125, 0.1);
+    color: var(--text-color);
+    font-weight: 500;
+} 
+/* --- Stili Base per i Modali (Coerenti con il design generale) --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 2000; /* Assicurati che sia sopra tutto */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 15, 52, 0.5); /* Overlay scuro coerente con var(--text-color) */
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px); /* Effetto moderno opzionale */
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.modal-content h2 {
+    color: var(--text-color);
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+
+.modal-content p {
+    color: #666;
+    margin: 15px 0 25px 0;
+    line-height: 1.5;
+}
+
+/* --- Pulsanti del Modale (Stile Customer List) --- */
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Pulsante Elimina (Rosso/Errore come in customer-list) */
+.btn-delete-confirm {
+    background-color: #ff4d4d; /* Se non hai --error-color, usa questo rosso */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-delete-confirm:hover {
+    background-color: var(--text-color); /* Hover coerente con add-btn */
+}
+
+/* Pulsante Annulla (Grigio/Neutro) */
+.btn-cancel {
+    background-color: #f0f0f5;
+    color: var(--text-color);
+    border: none;
+    border-radius: 5px;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background-color: #e2e2eb;
+}
